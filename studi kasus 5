@@ -1,0 +1,42 @@
+kecepatan = 0
+bahan_bakar = 50
+kecepatan_maksimal = 120
+
+while bahan_bakar > 0:
+    print("\ninfo")
+    print("1. Tambah Kecepatan")
+    print("2. Kurang Kecepatan")
+    print("3. Tampilkan Info")
+    print("4. Keluar Program")
+    input_user = int(input("\nmasukkan input: "))
+    if input_user == 1:
+        if kecepatan < kecepatan_maksimal and bahan_bakar > 0:
+            kecepatan = kecepatan + 20
+            bahan_bakar = bahan_bakar - 5
+            if kecepatan > kecepatan_maksimal:
+                kecepatan = kecepatan_maksimal
+        else :
+            bahan_bakar = bahan_bakar - 5
+            print("kecepatan sudah maksimal")
+            print("bahan bakar habis, kenderaan berhenti")
+    elif input_user == 2:
+        if kecepatan > 0 and bahan_bakar > 0:
+            kecepatan = kecepatan - 20
+            bahan_bakar = bahan_bakar - 5
+            if kecepatan < 0:
+                kecepatan = kecepatan
+            # if bahan_bakar < 0:
+            #     print("bahan bakar habis, kendaraan berhenti")
+            #     break
+        else:
+            bahan_bakar = bahan_bakar - 5
+            
+    elif input_user == 3:
+        print("kecepatan sekarang = ", kecepatan)   
+        print("bahan bakar sekarang =", bahan_bakar)
+    elif input_user == 4:
+        print("program selesai") 
+        break
+    if bahan_bakar <= 0:
+        print("bahan bakar habis, kendaraan berhenti")
+        break
